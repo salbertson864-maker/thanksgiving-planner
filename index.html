@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Southern Thanksgiving Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Lobster&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D35400; /* Burnt Orange */
+            --primary-dark: #A04000;
+            --secondary: #F5B041; /* Goldenrod */
+            --accent: #229954; /* Sage Green */
+            --cranberry: #C0392B; /* Deep Red */
+            --cream: #FEF9E7; /* Warm White */
+            --text: #4E342E; /* Dark Brown */
+            --shadow: rgba(78, 52, 46, 0.15);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--cream);
+            background-image: radial-gradient(#FDEBD0 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text);
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* --- ANIMATED HEADER --- */
+        header {
+            background: linear-gradient(135deg, #D35400, #C0392B);
+            color: white;
+            padding: 1rem 1rem 5rem 1rem; 
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* Falling Leaves Animation */
+        .leaf {
+            position: absolute;
+            top: -20px;
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .leaf:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .leaf:nth-child(2) { left: 30%; animation-duration: 12s; animation-delay: 2s; color: #F1C40F; }
+        .leaf:nth-child(3) { left: 70%; animation-duration: 10s; animation-delay: 4s; color: #D35400; }
+        .leaf:nth-child(4) { left: 90%; animation-duration: 7s; animation-delay: 1s; }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(300px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Strutting Turkey Animation */
+        .turkey-track {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px; 
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .strutting-turkey {
+            position: absolute;
+            bottom: 8px;
+            font-size: 3.5rem; 
+            animation: strut 12s linear infinite;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+            left: -15%;
+            line-height: 1; 
+        }
+
+        /* Dynamic Delays */
+        .strutting-turkey:nth-child(1) { animation-delay: 0s; }
+        .strutting-turkey:nth-child(2) { animation-delay: 1.5s; }
+        .strutting-turkey:nth-child(3) { animation-delay: 3s; }
+        .strutting-turkey:nth-child(4) { animation-delay: 4.5s; }
+        .strutting-turkey:nth-child(5) { animation-delay: 0.8s; }
+        .strutting-turkey:nth-child(6) { animation-delay: 2.3s; }
+        .strutting-turkey:nth-child(7) { animation-delay: 5s; }
+        .strutting-turkey:nth-child(8) { animation-delay: 1.2s; }
+        .strutting-turkey:nth-child(9) { animation-delay: 3.5s; }
+        .strutting-turkey:nth-child(10) { animation-delay: 2.8s; }
+        .strutting-turkey:nth-child(n+11) { animation-delay: 1s; }
+
+        @keyframes strut {
+            0% { left: -15%; transform: scaleX(-1) rotate(0deg) translateY(0); }
+            25% { transform: scaleX(-1) rotate(5deg) translateY(-5px); }
+            50% { transform: scaleX(-1) rotate(-5deg) translateY(0); }
+            75% { transform: scaleX(-1) rotate(5deg) translateY(-5px); }
+            100% { left: 110%; transform: scaleX(-1) rotate(0deg) translateY(0); }
+        }
+
+        header h1 {
+            font-family: 'Lobster', cursive;
+            margin: 10px 0 5px 0;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 0px var(--primary-dark);
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        header p {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0;
+            color: #F9E79F;
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        #countdown-text {
+            font-size: 1rem;
+            color: #fff;
+            margin-top: 10px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.1);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- TABS --- */
+        .nav-scroller {
+            background: #FFF8E1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 0;
+            border-bottom: 1px solid #EDBB99;
+        }
+        
+        .nav-scroller::-webkit-scrollbar { display: none; }
+
+        .tabs { display: inline-flex; padding: 0 10px; gap: 8px; }
+
+        .tab-btn {
+            background: white;
+            border: 2px solid #FAD7A0;
+            border-radius: 20px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Fredoka', sans-serif;
+            appearance: none;
+            -webkit-appearance: none;
+            touch-action: manipulation; /* iOS Fix for faster clicks */
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CARDS --- */
+        .strategy-card, .menu-card, .task-group {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px var(--shadow);
+            border: 1px solid #FDEBD0;
+            transition: transform 0.2s;
+        }
+
+        .strategy-card {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 6px solid var(--accent);
+            background: linear-gradient(to right, #fff, #FEF9E7);
+        }
+        
+        .strategy-card h3 { margin-top: 0; color: var(--accent); font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+
+        .task-group { padding: 20px; margin-bottom: 20px; }
+        
+        .task-category { 
+            color: var(--primary-dark); 
+            font-family: 'Lobster', cursive; 
+            font-size: 1.4rem; 
+            margin-bottom: 15px; 
+            display: block; 
+            border-bottom: 2px dashed #F5B041;
+            padding-bottom: 5px;
+        }
+
+        /* --- MENU GRID --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button.menu-card {
+            appearance: none;
+            -webkit-appearance: none;
+            font-family: inherit;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid #FDEBD0; /* Explicit border */
+            touch-action: manipulation;
+        }
+
+        button.menu-card:active { transform: scale(0.96); background-color: #fefefe; }
+        
+        .menu-icon { font-size: 3rem; margin-bottom: 10px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1)); pointer-events: none; }
+        .menu-title { font-weight: 600; font-size: 1.1rem; color: var(--text); font-family: 'Playfair Display', serif; pointer-events: none; }
+        .tap-hint { 
+            background: var(--secondary); 
+            color: white; 
+            padding: 2px 8px; 
+            border-radius: 10px; 
+            font-size: 0.7rem; 
+            margin-top: 8px; 
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        /* --- CHECKBOXES --- */
+        .task-item { display: flex; align-items: flex-start; margin-bottom: 12px; padding: 5px; border-radius: 8px; transition: background 0.2s; }
+        .task-item:hover { background: #FFF8E1; }
+
+        .checkbox-custom {
+            width: 24px; height: 24px; 
+            border: 2px solid var(--primary); 
+            border-radius: 6px;
+            margin-right: 15px; flex-shrink: 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            background: white;
+        }
+        input[type="checkbox"]:checked + label .checkbox-custom { background: var(--primary); color: white; border-color: var(--primary); }
+        input[type="checkbox"]:checked + label .checkbox-custom:after { content: '✔'; font-size: 16px; }
+        input[type="checkbox"] { display: none; }
+        
+        label { cursor: pointer; flex: 1; font-size: 1.05rem; color: var(--text); line-height: 1.4; }
+        input[type="checkbox"]:checked + label { text-decoration: line-through; color: #D35400; opacity: 0.6; }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(78, 52, 46, 0.9);
+            z-index: 2000; display: none;
+            align-items: center; justify-content: center;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .modal-window {
+            background: #FFF;
+            width: 90%; max-width: 600px; max-height: 85vh;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            border: 4px solid var(--secondary);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .modal-header {
+            background: var(--primary);
+            color: white; padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="rgba(255,255,255,0.2)"><path d="M10 0L20 20L0 20Z" /></svg>');
+        }
+
+        .modal-header h2 { margin: 0; font-family: 'Lobster', cursive; font-size: 1.6rem; }
+        .close-btn { 
+            background: rgba(255,255,255,0.25); border: none; color: white; font-size: 1.5rem; 
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; 
+            display: flex; align-items: center; justify-content: center; 
+            appearance: none; -webkit-appearance: none;
+        }
+
+        .modal-body { padding: 25px; overflow-y: auto; background: #FEF9E7; -webkit-overflow-scrolling: touch; }
+        
+        .recipe-section h3 { color: var(--cranberry); border-bottom: 2px solid #F5B041; padding-bottom: 5px; font-family: 'Playfair Display', serif; }
+        
+        .tag { font-size: 0.7rem; padding: 3px 8px; border-radius: 12px; margin-right: 8px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; vertical-align: middle;}
+        .tag.home { background: #AED6F1; color: #1B4F72; }
+        .tag.food { background: #F9E79F; color: #9A7D0A; }
+
+        /* --- PROGRESS --- */
+        .progress-wrap { position: absolute; bottom: 0; left: 0; width: 100%; height: 8px; background: rgba(0,0,0,0.1); }
+        #progressBar { height: 100%; background: linear-gradient(to right, #F1C40F, #2ECC71); width: 0%; transition: 0.4s; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- Falling Leaves -->
+    <div class="leaf">🍂</div>
+    <div class="leaf">🍁</div>
+    <div class="leaf">🍂</div>
+    <div class="leaf">🍁</div>
+
+    <h1>Thanksgiving<br>Command Center</h1>
+    <p>Southern Style • Baked & Fried • Sweet Tea</p>
+    <div id="countdown-text"></div>
+
+    <!-- Strutting Turkey Container -->
+    <div class="turkey-track" id="turkeyTrack">
+        <!-- Turkeys injected via JS -->
+    </div>
+
+    <div class="progress-wrap"><div id="progressBar"></div></div>
+</header>
+
+<nav class="nav-scroller">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'Day7')">7 Days</button>
+        <button class="tab-btn" onclick="switchTab(event, 'Day5')">5 Days</button>
+        <button class="tab-btn" onclick="switchTab(event, 'Day3')">3 Days</button>
+        <button class="tab-btn" onclick="switchTab(event, 'Day1')">1 Day</button>
+        <button class="tab-btn" onclick="switchTab(event, 'Day0')">Big Day</button>
+        <button class="tab-btn" onclick="switchTab(event, 'Menu')">🍽️ Menu</button>
+        <button class="tab-btn" onclick="switchTab(event, 'Shopping')">🛒 List</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- === DAY 7 === -->
+    <div id="Day7" class="tab-content active">
+        <div class="strategy-card">
+            <h3>Day 7: The Exterior & Logistics</h3>
+            <p>Focus on the "Arrival Experience" and cleaning out the fridge. Do NOT clean the bedrooms or office. Just clear the path guests will walk.</p>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🏡 Smart Cleaning</span>
+            <div class="task-item"><input type="checkbox" id="d7-1"><label for="d7-1"><span class="tag home">Home</span><strong>Sweep the Porch:</strong> Clear cobwebs from the front door light. It's the first thing they see.</label></div>
+            <div class="task-item"><input type="checkbox" id="d7-2"><label for="d7-2"><span class="tag home">Home</span><strong>Coat Check Plan:</strong> Clear a closet or designate a specific bed for coats so guests don't feel awkward holding them.</label></div>
+            <div class="task-item"><input type="checkbox" id="d7-3"><label for="d7-3"><span class="tag home">Home</span><strong>Check The Bathroom:</strong> Ensure the guest bath lightbulbs work and the lock on the door actually locks.</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🦃 Turkey Logistics</span>
+            <div class="task-item"><input type="checkbox" id="d7-4"><label for="d7-4"><span class="tag food">Food</span><strong>The Fridge Purge:</strong> Throw away old jars. You need massive space for trays and the bird.</label></div>
+            <div class="task-item"><input type="checkbox" id="d7-5"><label for="d7-5"><span class="tag food">Food</span><strong>Thaw Calculator:</strong> If your turkey is frozen and 16lbs+, move to fridge TODAY. (1 day thaw per 4lbs).</label></div>
+        </div>
+    </div>
+
+    <!-- === DAY 5 === -->
+    <div id="Day5" class="tab-content">
+        <div class="strategy-card">
+            <h3>Day 5: The "Triangle" Clean</h3>
+            <p>Only clean the "Triangle": The Kitchen, The Living Room, and The Guest Bath. Close the doors to all other rooms.</p>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">✨ Targeted Cleaning</span>
+            <div class="task-item"><input type="checkbox" id="d5-1"><label for="d5-1"><span class="tag home">Home</span><strong>Guest Bath Deep Clean:</strong> Scrub toilet, sink, mirror. Put out the "fancy" towels.</label></div>
+            <div class="task-item"><input type="checkbox" id="d5-2"><label for="d5-2"><span class="tag home">Home</span><strong>Living Room De-Clutter:</strong> Remove mail piles, shoes, and pet toys. Clear coffee table surfaces.</label></div>
+            <div class="task-item"><input type="checkbox" id="d5-3"><label for="d5-3"><span class="tag home">Home</span><strong>Kitchen Surfaces:</strong> Move appliances you won't use (toaster, blender) to a bedroom to create prep space.</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🍂 Atmosphere</span>
+            <div class="task-item"><input type="checkbox" id="d5-4"><label for="d5-4"><span class="tag home">Vibe</span><strong>Decorations Up:</strong> Put out the pumpkins and centerpieces now.</label></div>
+            <div class="task-item"><input type="checkbox" id="d5-5"><label for="d5-5"><span class="tag home">Vibe</span><strong>The Playlist:</strong> Create a 4-hour playlist (Jazz, Acoustic, Oldies). Low volume covers awkward silences.</label></div>
+        </div>
+    </div>
+
+    <!-- === DAY 3 === -->
+    <div id="Day3" class="tab-content">
+        <div class="strategy-card">
+            <h3>Day 3: Mise en Place (Setup)</h3>
+            <p>We are prepping ingredients and setting the stage. If you set the table today, you save a huge headache on Thursday.</p>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🔪 Kitchen Prep</span>
+            <div class="task-item"><input type="checkbox" id="d3-1"><label for="d3-1"><span class="tag food">Food</span><strong>Cube the Bread:</strong> Cut cornbread/white bread for dressing. Leave out to dry (crucial).</label></div>
+            <div class="task-item"><input type="checkbox" id="d3-2"><label for="d3-2"><span class="tag food">Food</span><strong>Make Sweet Tea Base:</strong> Make a concentrated tea syrup. You can dilute it on the big day.</label></div>
+            <div class="task-item"><input type="checkbox" id="d3-3"><label for="d3-3"><span class="tag food">Food</span><strong>Check the Bird:</strong> If it's still rock hard, submerge in cold water (change every 30 mins).</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🍽️ Table & Serving</span>
+            <div class="task-item"><input type="checkbox" id="d3-4"><label for="d3-4"><span class="tag home">Home</span><strong>Set the Table:</strong> Yes, now. Flip plates upside down to keep dust off. It builds excitement.</label></div>
+            <div class="task-item"><input type="checkbox" id="d3-5"><label for="d3-5"><span class="tag home">Home</span><strong>The Platter Audit:</strong> Put a sticky note on every serving dish: "Turkey", "Squash", "Corn".</label></div>
+        </div>
+    </div>
+
+    <!-- === DAY 1 === -->
+    <div id="Day1" class="tab-content">
+        <div class="strategy-card">
+            <h3>Day 1: The Heavy Lifting</h3>
+            <p>Chop, Marinate, and Bake. We do the messy work today so tomorrow is just "Assembly & Heating".</p>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">👨‍🍳 Chef Mode</span>
+            <div class="task-item"><input type="checkbox" id="d1-1"><label for="d1-1"><span class="tag food">Food</span><strong>The Great Chop:</strong> Chop ALL onions and celery for the dressing and casseroles. Store in Ziploc bags.</label></div>
+            <div class="task-item"><input type="checkbox" id="d1-2"><label for="d1-2"><span class="tag food">Food</span><strong>Make Dirt Cake:</strong> It needs 24 hours to set perfectly in the fridge.</label></div>
+            <div class="task-item"><input type="checkbox" id="d1-3"><label for="d1-3"><span class="tag food">Food</span><strong>Inject Fried Turkey:</strong> Inject the marinade today. Rub the outside. Let it sit in the fridge.</label></div>
+            <div class="task-item"><input type="checkbox" id="d1-4"><label for="d1-4"><span class="tag food">Food</span><strong>Make Buffalo Chicken Dip:</strong> Assemble it in the baking dish, cover, and fridge. Bake tomorrow.</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🧹 Final Polish</span>
+            <div class="task-item"><input type="checkbox" id="d1-5"><label for="d1-5"><span class="tag home">Home</span><strong>Empty Dishwasher:</strong> It must be 100% empty before you start cooking tomorrow.</label></div>
+            <div class="task-item"><input type="checkbox" id="d1-6"><label for="d1-6"><span class="tag home">Home</span><strong>Empty Trash Bins:</strong> Kitchen, Bath, and Main bins.</label></div>
+        </div>
+    </div>
+
+    <!-- === DAY 0 (SCHEDULE) === -->
+    <div id="Day0" class="tab-content">
+        <h2 style="text-align:center; color: var(--primary); font-family:'Lobster',cursive;">Turkey Day Timeline</h2>
+        <div class="task-group">
+            <div class="task-item"><input type="checkbox" id="t-700"><label for="t-700"><span class="checkbox-custom"></span><strong>7:00 AM:</strong> Baked Turkey goes in Oven.</label></div>
+            <div class="task-item"><input type="checkbox" id="t-800"><label for="t-800"><span class="checkbox-custom"></span><strong>8:00 AM:</strong> Finish Sweet Tea.</label></div>
+            <div class="task-item"><input type="checkbox" id="t-900"><label for="t-900"><span class="checkbox-custom"></span><strong>9:00 AM:</strong> Assemble Casseroles (Squash, Corn, Broccoli, Dressing).</label></div>
+            <div class="task-item"><input type="checkbox" id="t-1000"><label for="t-1000"><span class="checkbox-custom"></span><strong>10:00 AM:</strong> Start heating Fryer Oil outside (Safety First!).</label></div>
+            <div class="task-item"><input type="checkbox" id="t-1100"><label for="t-1100"><span class="checkbox-custom"></span><strong>11:00 AM:</strong> Baked Turkey OUT to rest. Casseroles IN the oven (350°F).</label></div>
+            <div class="task-item"><input type="checkbox" id="t-1115"><label for="t-1115"><span class="checkbox-custom"></span><strong>11:15 AM:</strong> Fry the Turkey (Approx 45 mins for 12lb bird).</label></div>
+            <div class="task-item"><input type="checkbox" id="t-1200"><label for="t-1200"><span class="checkbox-custom"></span><strong>12:00 PM:</strong> Put Dip in oven. Set out Pickle/Veggie Trays.</label></div>
+            <div class="task-item"><input type="checkbox" id="t-1245"><label for="t-1245"><span class="checkbox-custom"></span><strong>12:45 PM:</strong> Pour drinks. Carve Turkeys.</label></div>
+            <div class="task-item"><input type="checkbox" id="t-1300"><label for="t-1300"><span class="checkbox-custom"></span><strong>1:00 PM:</strong> DINNER IS SERVED!</label></div>
+        </div>
+    </div>
+
+    <!-- === MENU TAB === -->
+    <div id="Menu" class="tab-content">
+        <h2 style="text-align:center; margin-bottom:20px; font-family: 'Lobster', cursive; color: var(--primary);">The Southern Spread</h2>
+        
+        <h3 style="color:var(--primary); border-bottom:2px dashed #F5B041; padding-bottom:5px;">The Mains</h3>
+        <div class="menu-grid">
+            <button class="menu-card" onclick="openRecipe('bakedTurkey')">
+                <div class="menu-icon">🦃</div>
+                <div class="menu-title">Baked Turkey</div>
+                <div class="tap-hint">View Recipe</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('friedTurkey')">
+                <div class="menu-icon">🔥</div>
+                <div class="menu-title">Fried Turkey</div>
+                <div class="tap-hint">View Safety Info</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('dressing')">
+                <div class="menu-icon">🥘</div>
+                <div class="menu-title">Cornbread Dressing</div>
+                <div class="tap-hint">Not "Stuffing"</div>
+            </button>
+        </div>
+
+        <h3 style="color:var(--accent); border-bottom:2px dashed #F5B041; padding-bottom:5px; margin-top:30px;">The Sides</h3>
+        <div class="menu-grid">
+            <button class="menu-card" onclick="openRecipe('squashCass')">
+                <div class="menu-icon">🧀</div>
+                <div class="menu-title">Squash Casserole</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('cornCass')">
+                <div class="menu-icon">🌽</div>
+                <div class="menu-title">Corn Casserole</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('brocCass')">
+                <div class="menu-icon">🥦</div>
+                <div class="menu-title">Broccoli Casserole</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('fieldPeas')">
+                <div class="menu-icon">🫛</div>
+                <div class="menu-title">Field Peas</div>
+                <div class="tap-hint">With Ham Hocks</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('sprouts')">
+                <div class="menu-icon">🥬</div>
+                <div class="menu-title">Brussels Sprouts</div>
+            </button>
+        </div>
+
+        <h3 style="color:#8E44AD; border-bottom:2px dashed #F5B041; padding-bottom:5px; margin-top:30px;">Apps & Sweets</h3>
+        <div class="menu-grid">
+            <button class="menu-card" onclick="openRecipe('buffDip')">
+                <div class="menu-icon">🍗</div>
+                <div class="menu-title">Buffalo Chx Dip</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('trays')">
+                <div class="menu-icon">🥕</div>
+                <div class="menu-title">Pickle & Veggie Tray</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('tea')">
+                <div class="menu-icon">🍹</div>
+                <div class="menu-title">Sweet Tea</div>
+            </button>
+            <button class="menu-card" onclick="openRecipe('dirtCake')">
+                <div class="menu-icon">🪱</div>
+                <div class="menu-title">Dirt Cake</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- === SHOPPING LIST === -->
+    <div id="Shopping" class="tab-content">
+        <h2 style="font-family: 'Lobster', cursive; color: var(--primary);">Master Shopping List</h2>
+        
+        <div class="task-group">
+            <span class="task-category">🥩 Meat & Poultry</span>
+            <div class="task-item"><input type="checkbox" id="s-turkey-1"><label for="s-turkey-1"><span class="checkbox-custom"></span>Whole Turkey (for Baking)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-turkey-2"><label for="s-turkey-2"><span class="checkbox-custom"></span>Whole Turkey (for Frying) - max 12-14lbs</label></div>
+            <div class="task-item"><input type="checkbox" id="s-hamhock"><label for="s-hamhock"><span class="checkbox-custom"></span>Ham Hocks or Smoked Turkey Wings</label></div>
+            <div class="task-item"><input type="checkbox" id="s-chicken"><label for="s-chicken"><span class="checkbox-custom"></span>Canned Chicken or Rotisserie</label></div>
+            <div class="task-item"><input type="checkbox" id="s-bacon"><label for="s-bacon"><span class="checkbox-custom"></span>Bacon (2 packs)</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🥦 Produce</span>
+            <div class="task-item"><input type="checkbox" id="s-squash"><label for="s-squash"><span class="checkbox-custom"></span>Yellow Squash (3-4 lbs)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-onion"><label for="s-onion"><span class="checkbox-custom"></span>Onions (Vidalia/Sweet)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-celery"><label for="s-celery"><span class="checkbox-custom"></span>Celery (2 bunches)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-sprouts"><label for="s-sprouts"><span class="checkbox-custom"></span>Brussels Sprouts (fresh)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-vegtray"><label for="s-vegtray"><span class="checkbox-custom"></span>Carrots, Cucumbers, Peppers</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🥫 Pantry & Cans</span>
+            <div class="task-item"><input type="checkbox" id="s-oil"><label for="s-oil"><span class="checkbox-custom"></span>Peanut Oil (3-5 Gallons for Fryer)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-jiffy"><label for="s-jiffy"><span class="checkbox-custom"></span>Jiffy Corn Muffin Mix (2-3 boxes)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-corn"><label for="s-corn"><span class="checkbox-custom"></span>Whole Kernel Corn (Canned)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-creamcorn"><label for="s-creamcorn"><span class="checkbox-custom"></span>Cream Style Corn (Canned)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-soup"><label for="s-soup"><span class="checkbox-custom"></span>Cream of Mushroom Soup (3 cans)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-peas"><label for="s-peas"><span class="checkbox-custom"></span>Field Peas or Crowder Peas</label></div>
+            <div class="task-item"><input type="checkbox" id="s-ritz"><label for="s-ritz"><span class="checkbox-custom"></span>Ritz Crackers (2 boxes)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-oreos"><label for="s-oreos"><span class="checkbox-custom"></span>Oreos (1 pack)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-pudding"><label for="s-pudding"><span class="checkbox-custom"></span>Instant Vanilla Pudding</label></div>
+            <div class="task-item"><input type="checkbox" id="s-worms"><label for="s-worms"><span class="checkbox-custom"></span>Gummy Worms</label></div>
+            <div class="task-item"><input type="checkbox" id="s-pickles"><label for="s-pickles"><span class="checkbox-custom"></span>Pickle Variety</label></div>
+            <div class="task-item"><input type="checkbox" id="s-tea"><label for="s-tea"><span class="checkbox-custom"></span>Family Size Tea Bags & Sugar</label></div>
+            <div class="task-item"><input type="checkbox" id="s-crystal"><label for="s-crystal"><span class="checkbox-custom"></span>Crystal Light Packets</label></div>
+        </div>
+
+        <div class="task-group">
+            <span class="task-category">🧀 Dairy</span>
+            <div class="task-item"><input type="checkbox" id="s-cheddar"><label for="s-cheddar"><span class="checkbox-custom"></span>Sharp Cheddar Cheese (Shredded - 3 bags)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-creamcheese"><label for="s-creamcheese"><span class="checkbox-custom"></span>Cream Cheese (3 blocks)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-sourcream"><label for="s-sourcream"><span class="checkbox-custom"></span>Sour Cream (Large tub)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-butter"><label for="s-butter"><span class="checkbox-custom"></span>Butter (Lots of it)</label></div>
+            <div class="task-item"><input type="checkbox" id="s-whip"><label for="s-whip"><span class="checkbox-custom"></span>Cool Whip (2 tubs)</label></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- === MODAL CONTAINER === -->
+<div class="modal-overlay" id="recipeModal" onclick="closeRecipe(event)">
+    <div class="modal-window">
+        <div class="modal-header">
+            <h2 id="modalTitle">Recipe Title</h2>
+            <button class="close-btn" onclick="closeRecipe('btn')">&times;</button>
+        </div>
+        <div class="modal-body" id="modalContent">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- TURKEY COUNTDOWN LOGIC ---
+    function getThanksgivingDate(year) {
+        // Thanksgiving is 4th Thursday in Nov
+        const nov1 = new Date(year, 10, 1);
+        const dayOfWeek = nov1.getDay(); // 0=Sun, 1=Mon...
+        // Logic to find first Thursday: 
+        // If Nov 1 is Thu(4), add 0. If Fri(5), add 6.
+        // (4 - dayOfWeek + 7) % 7
+        const offset = (4 - dayOfWeek + 7) % 7;
+        const firstThu = 1 + offset;
+        const thanksgiving = firstThu + 21; // 4th Thursday
+        return new Date(year, 10, thanksgiving);
+    }
+
+    function updateTurkeys() {
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        let currentYear = today.getFullYear();
+        let thanksgiving = getThanksgivingDate(currentYear);
+
+        // If today is after thanksgiving, maybe aim for next year? 
+        // Or just keep 1 turkey as "survivor". 
+        // For this app, let's stick to current season logic.
+        
+        let diff = thanksgiving - today;
+        let daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        
+        // Logic: 1 turkey per day left. 
+        // If daysLeft <= 1 (Thanksgiving or later), show 1 turkey.
+        let count = daysLeft;
+        if(count < 1) count = 1;
+        
+        const track = document.getElementById('turkeyTrack');
+        const text = document.getElementById('countdown-text');
+        track.innerHTML = '';
+        
+        if (daysLeft > 0) {
+             text.innerText = daysLeft + " Days until Feast!";
+        } else if (daysLeft === 0) {
+             text.innerText = "Happy Thanksgiving!";
+        } else {
+             text.innerText = "Hope it was delicious!";
+        }
+
+        for(let i=0; i<count; i++) {
+            let t = document.createElement('div');
+            t.className = 'strutting-turkey';
+            t.innerText = '🦃';
+            track.appendChild(t);
+        }
+    }
+
+    // --- RECIPE DATABASE ---
+    const recipes = {
+        bakedTurkey: {
+            title: "Baked Herb Turkey",
+            ingredients: [
+                "1 Whole Turkey (thawed)", "1 cup Butter (softened)", "Fresh Sage, Thyme, Rosemary", 
+                "Garlic (minced)", "Salt & Pepper", "Lemon & Onion (for cavity)"
+            ],
+            steps: [
+                "Preheat oven to 325°F.",
+                "Remove giblets. Pat turkey bone-dry.",
+                "Mix butter with herbs and garlic. Rub UNDER the skin and all over.",
+                "Season heavily with salt/pepper.",
+                "Roast approx 13-15 mins per pound until thigh hits 165°F.",
+                "Let rest 45 mins before carving."
+            ]
+        },
+        friedTurkey: {
+            title: "Deep Fried Turkey (Caution!)",
+            ingredients: [
+                "1 Turkey (Max 12-14 lbs, THAWED completely)", "3-5 Gallons Peanut Oil",
+                "Cajun Injector Marinade", "Cajun Dry Rub"
+            ],
+            steps: [
+                "<strong>SAFETY:</strong> Setup fryer outside on concrete/dirt, far from house. Turn flame OFF when lowering bird.",
+                "Inject turkey with marinade 12 hours prior.",
+                "Rub with Cajun seasoning.",
+                "Heat oil to 350°F.",
+                "Slowly lower bird. Cook 3.5 minutes per pound.",
+                "Internal temp should reach 165°F."
+            ]
+        },
+        dressing: {
+            title: "Southern Cornbread Dressing",
+            ingredients: [
+                "1 pan stale Cornbread (crumbled)", "4 slices White Bread (toasted/crumbled)",
+                "1 Onion (diced)", "3 Celery stalks (diced)", "Stick of Butter",
+                "4-6 cups Chicken Broth", "2 Eggs", "Sage, Salt, Pepper"
+            ],
+            steps: [
+                "Sauté onion and celery in butter until soft.",
+                "In a massive bowl, mix cornbread, white bread, and sautéed veggies.",
+                "Add broth until mixture is very wet (soupier than you think).",
+                "Stir in beaten eggs and seasonings.",
+                "Pour into greased 9x13 pan. Bake at 375°F for 45-50 mins until set and golden."
+            ]
+        },
+        squashCass: {
+            title: "Squash Casserole",
+            ingredients: [
+                "3 lbs Yellow Squash (sliced)", "1 large Onion (chopped)",
+                "1 cup Sharp Cheddar (shredded)", "1 cup Sour Cream", "1 Egg (beaten)",
+                "1 sleeve Ritz Crackers (crushed)", "Butter"
+            ],
+            steps: [
+                "Boil squash and onion in water until tender (10 mins). Drain VERY well.",
+                "Mash slightly.",
+                "Mix in cheese, sour cream, egg, salt/pepper.",
+                "Pour into baking dish.",
+                "Top with crushed Ritz mixed with melted butter.",
+                "Bake at 350°F for 30-35 mins."
+            ]
+        },
+        cornCass: {
+            title: "Corn Casserole",
+            ingredients: [
+                "1 can Whole Kernel Corn (drained)", "1 can Cream Style Corn",
+                "1 box Jiffy Corn Muffin Mix", "1 cup Sour Cream",
+                "1 stick Butter (melted)"
+            ],
+            steps: [
+                "Preheat oven to 350°F.",
+                "Mix all 5 ingredients in a bowl.",
+                "Pour into a greased 8x8 or 9x9 baking dish.",
+                "Bake for 45-55 minutes until golden and set in the center."
+            ]
+        },
+        brocCass: {
+            title: "Broccoli Casserole",
+            ingredients: [
+                "2 bags Frozen Broccoli Florets (thawed/drained)", "1 can Cream of Mushroom Soup",
+                "1 cup Mayonnaise", "1 cup Sharp Cheddar", "2 Eggs (beaten)",
+                "Ritz Crackers (for topping)"
+            ],
+            steps: [
+                "Whisk soup, mayo, eggs, and cheese together.",
+                "Stir in broccoli.",
+                "Pour into baking dish.",
+                "Top with buttery cracker crumbs.",
+                "Bake at 350°F for 35-40 mins."
+            ]
+        },
+        fieldPeas: {
+            title: "Field Peas / Crowder Peas",
+            ingredients: [
+                "2 lbs Fresh or Frozen Field Peas/Snaps", "1 Smoked Ham Hock or Turkey Wing",
+                "Water or Chicken Broth", "Salt/Pepper"
+            ],
+            steps: [
+                "Place ham hock in pot, cover with water/broth. Boil for 30 mins to flavor water.",
+                "Add peas.",
+                "Simmer gently for 45-60 mins until tender.",
+                "Season with salt and pepper at the end."
+            ]
+        },
+        sprouts: {
+            title: "Roasted Brussels Sprouts",
+            ingredients: [
+                "2 lbs Brussels Sprouts (halved)", "Bacon (chopped)",
+                "Olive Oil", "Balsamic Glaze (optional)"
+            ],
+            steps: [
+                "Toss sprouts with olive oil, salt, and chopped raw bacon.",
+                "Spread on baking sheet.",
+                "Roast at 400°F for 25-30 mins until crispy.",
+                "Drizzle with balsamic glaze if desired."
+            ]
+        },
+        dirtCake: {
+            title: "Dirt Cake",
+            ingredients: [
+                "1 pack Oreos (crushed)", "1 block Cream Cheese (softened)",
+                "1 stick Butter (softened)", "1 cup Powdered Sugar",
+                "2 packs Instant Vanilla Pudding", "3 cups Milk", "1 tub Cool Whip", "Gummy Worms"
+            ],
+            steps: [
+                "Mix pudding and milk. Let set.",
+                "Beat cream cheese, butter, and sugar until smooth. Fold into pudding. Fold in Cool Whip.",
+                "Layer in a bowl (or flower pot!): Crushed Oreos, then Pudding mix, repeat.",
+                "Top with Oreos and Gummy Worms. Refrigerate."
+            ]
+        },
+        buffDip: {
+            title: "Buffalo Chicken Dip",
+            ingredients: [
+                "2 cups Shredded Chicken (Canned or Rotisserie)", "1 block Cream Cheese",
+                "1/2 cup Ranch Dressing", "1/2 cup Frank's RedHot Sauce",
+                "1 cup Cheddar Cheese"
+            ],
+            steps: [
+                "Mix all ingredients in a baking dish.",
+                "Bake at 350°F for 20 mins until bubbly.",
+                "Serve with Fritos or Celery."
+            ]
+        },
+        trays: {
+            title: "Pickle & Veggie Trays",
+            ingredients: [
+                "Jar Sweet Pickles", "Jar Dill Spears", "Olives",
+                "Carrots", "Celery", "Cucumber", "Ranch Dip"
+            ],
+            steps: [
+                "Drain pickles/olives and arrange on a divided platter.",
+                "Wash and cut veggies.",
+                "Keep chilled until serving."
+            ]
+        },
+        tea: {
+            title: "Sweet Tea & Crystal Light",
+            ingredients: [
+                "3 Family Size Tea Bags", "1 Pinch Baking Soda (prevents bitterness)",
+                "1-2 cups Sugar (to taste!)", "Crystal Light Packets"
+            ],
+            steps: [
+                "Boil 4 cups water. Add baking soda.",
+                "Steep tea bags for 10-15 mins. Remove bags.",
+                "Stir in sugar while warm until dissolved.",
+                "Pour into pitcher and fill rest with cold water.",
+                "For Crystal Light: Just mix packet with water in separate pitcher!"
+            ]
+        }
+    };
+
+    // --- FUNCTIONS ---
+    function switchTab(evt, tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        // Use passed event target to avoid global event issues on iOS
+        if (evt) {
+            evt.currentTarget.classList.add('active');
+        }
+    }
+
+    function openRecipe(key) {
+        const data = recipes[key];
+        const modal = document.getElementById('recipeModal');
+        const title = document.getElementById('modalTitle');
+        const content = document.getElementById('modalContent');
+
+        title.innerText = data.title;
+        
+        let html = `<div class="recipe-section"><h3>Ingredients</h3><ul class="ingredient-list">`;
+        data.ingredients.forEach(item => {
+            html += `<li>${item}</li>`;
+        });
+        html += `</ul></div>`;
+        
+        html += `<div class="recipe-section"><h3>Instructions</h3><ol class="instruction-list">`;
+        data.steps.forEach(step => {
+            html += `<li>${step}</li>`;
+        });
+        html += `</ol></div>`;
+
+        content.innerHTML = html;
+        modal.style.display = 'flex';
+    }
+
+    function closeRecipe(e) {
+        if (e === 'btn' || e.target.id === 'recipeModal') {
+            document.getElementById('recipeModal').style.display = 'none';
+        }
+    }
+
+    // Checkbox Logic
+    document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+        if(localStorage.getItem(box.id) === 'true') box.checked = true;
+        box.addEventListener('change', function() {
+            localStorage.setItem(this.id, this.checked);
+            updateProgress();
+        });
+    });
+
+    function updateProgress() {
+        const total = document.querySelectorAll('input[type="checkbox"]').length;
+        const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+        const pct = total ? (checked/total)*100 : 0;
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+    
+    // Init
+    document.addEventListener("DOMContentLoaded", function() {
+        updateProgress();
+        updateTurkeys();
+    });
+
+</script>
+
+</body>
+</html>
